@@ -7,7 +7,9 @@ import HeroPortrait from './HeroPortrait'
 export default function HeroSection() {
   return (
     <section className="relative flex h-screen flex-col" style={{ overflowX: 'clip' }}>
-      <FadeIn delay={0} y={-20}>
+      {/* z-30 keeps the nav above the portrait (z-10) and bottom bar (z-20) —
+          the portrait is tall enough to overlap the centre nav links. */}
+      <FadeIn delay={0} y={-20} className="relative z-30">
         <Navbar />
       </FadeIn>
 
@@ -24,7 +26,9 @@ export default function HeroSection() {
         strength={3}
         activeTransition="transform 0.3s ease-out"
         inactiveTransition="transform 0.6s ease-in-out"
-        className="absolute left-1/2 top-1/2 z-10 w-[280px] -translate-x-1/2 -translate-y-1/2 sm:top-auto sm:bottom-0 sm:w-[360px] sm:translate-y-0 md:w-[440px] lg:w-[520px]"
+        // pointer-events-none: the portrait is decorative and the magnetic effect
+        // tracks mousemove on window, so it never needs to capture clicks itself.
+        className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-[280px] -translate-x-1/2 -translate-y-1/2 sm:top-auto sm:bottom-0 sm:w-[360px] sm:translate-y-0 md:w-[440px] lg:w-[520px]"
       >
         <FadeIn delay={0.6} y={30}>
           <HeroPortrait />
