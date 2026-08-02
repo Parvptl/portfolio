@@ -223,7 +223,7 @@ The application is fully configured for deployment on the [Vercel](https://verce
      * **Install Command**: `pnpm install`
 4. **Deploy**: Click **Deploy**. Vercel will build the Next.js project and serve it from an edge network.
 5. **Set up Custom Domains (Optional)**:
-   * Once built, navigate to project settings under the **Domains** tab to link your custom domain (e.g., `parvpatel.dev`).
+   * Once built, navigate to project settings under the **Domains** tab to link your custom domain (e.g., `parvpatel.me`).
 
 ---
 

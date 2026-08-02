@@ -1,33 +1,47 @@
 import { experience } from '@/lib/data'
+import FadeIn from './FadeIn'
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-16 border-t border-border/50 scroll-mt-20">
-      <div className="max-w-4xl mx-auto px-6 space-y-8">
-        <h2 className="title-lg">Experience</h2>
+    <section id="experience" className="scroll-mt-20 bg-[#0C0C0C] px-5 py-20 sm:px-8 md:px-10">
+      <div className="mx-auto max-w-4xl space-y-12">
+        <FadeIn>
+          <h2
+            className="hero-heading font-black uppercase tracking-tight"
+            style={{ fontSize: 'clamp(2rem, 6vw, 4rem)' }}
+          >
+            Experience
+          </h2>
+        </FadeIn>
 
-        <div className="space-y-8">
+        <div className="space-y-12">
           {experience.map((exp, idx) => (
-            <div
-              key={idx}
-              className="group relative pl-8 border-l border-border hover:border-primary/50 transition-all duration-300"
-            >
-              {/* Timeline marker */}
-              <div className="absolute -left-3.5 top-0 w-6 h-6 bg-card border-2 border-border group-hover:border-primary group-hover:bg-primary/20 rounded-full transition-all duration-300" />
-              
-              <div className="mb-3">
-                <h3 className="font-bold text-lg group-hover:text-primary transition-colors duration-300">
-                  {exp.company}
-                </h3>
-                <p className="text-primary/80 font-medium text-sm">{exp.role}</p>
+            <FadeIn key={exp.company} delay={idx * 0.1}>
+              <div className="relative border-l border-white/15 pl-8">
+                <div className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-[#D7E2EA] bg-[#0C0C0C]" />
+
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="text-xl font-semibold text-[#D7E2EA]">{exp.company}</h3>
+                  <span className="text-xs font-semibold uppercase tracking-wide text-[#D7E2EA]/50">
+                    {exp.period}
+                  </span>
+                </div>
+
+                <p className="mb-5 text-sm font-medium text-[#D7E2EA]/70">
+                  {exp.role}
+                  {exp.location ? ` · ${exp.location}` : ''}
+                </p>
+
+                <ul className="space-y-3">
+                  {exp.highlights.map((point, i) => (
+                    <li key={i} className="flex gap-3 leading-relaxed text-[#D7E2EA]/80">
+                      <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#D7E2EA]/40" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="text-xs text-muted-foreground tracking-wide uppercase mb-3 font-semibold">
-                {exp.period}
-              </p>
-              <p className="body-text text-muted-foreground group-hover:text-foreground/80 transition-colors duration-300">
-                {exp.description}
-              </p>
-            </div>
+            </FadeIn>
           ))}
         </div>
       </div>

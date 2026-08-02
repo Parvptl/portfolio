@@ -1,26 +1,33 @@
 import { leadership } from '@/lib/data'
+import FadeIn from './FadeIn'
 
 export default function Leadership() {
   return (
-    <section className="py-16 border-t border-border/50" aria-label="Leadership Achievements">
-      <div className="max-w-4xl mx-auto px-6 space-y-8">
-        <h2 className="title-lg">Leadership</h2>
-        <div className="space-y-6">
+    <section className="bg-[#0C0C0C] px-5 py-20 sm:px-8 md:px-10" aria-label="Leadership">
+      <div className="mx-auto max-w-4xl space-y-12">
+        <FadeIn>
+          <h2
+            className="hero-heading font-black uppercase tracking-tight"
+            style={{ fontSize: 'clamp(2rem, 6vw, 4rem)' }}
+          >
+            Leadership
+          </h2>
+        </FadeIn>
+
+        <div className="space-y-10">
           {leadership.map((role, idx) => (
-            <div
-              key={idx}
-              className="group relative pl-8 pb-6 border-l border-primary/40 hover:border-primary transition-all duration-300"
-            >
-              {/* Timeline marker */}
-              <div className="absolute -left-3 top-1 w-5 h-5 bg-primary/20 border border-primary rounded-full group-hover:bg-primary/40 group-hover:scale-110 transition-all duration-300" />
-              
-              <h3 className="title-md group-hover:text-primary transition-colors duration-300 mb-2">
-                {role.title}
-              </h3>
-              <p className="body-text text-muted-foreground group-hover:text-foreground/80 transition-colors duration-300">
-                {role.description}
-              </p>
-            </div>
+            <FadeIn key={role.title} delay={idx * 0.1}>
+              <div className="relative border-l border-white/15 pl-8">
+                <div className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-[#D7E2EA] bg-[#0C0C0C]" />
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="text-lg font-semibold text-[#D7E2EA]">{role.title}</h3>
+                  <span className="text-xs font-semibold uppercase tracking-wide text-[#D7E2EA]/50">
+                    {role.period}
+                  </span>
+                </div>
+                <p className="mt-3 leading-relaxed text-[#D7E2EA]/80">{role.description}</p>
+              </div>
+            </FadeIn>
           ))}
         </div>
       </div>

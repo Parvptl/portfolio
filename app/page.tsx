@@ -1,18 +1,17 @@
-import Navbar from '@/components/portfolio/Navbar'
-import Hero from '@/components/portfolio/Hero'
-import About from '@/components/portfolio/About'
+import HeroSection from '@/components/portfolio/HeroSection'
+import MarqueeSection from '@/components/portfolio/MarqueeSection'
+import AboutSection from '@/components/portfolio/AboutSection'
+import ServicesSection from '@/components/portfolio/ServicesSection'
+import ProjectsSection from '@/components/portfolio/ProjectsSection'
 import Experience from '@/components/portfolio/Experience'
-import Leadership from '@/components/portfolio/Leadership'
-import Projects from '@/components/portfolio/Projects'
-import Skills from '@/components/portfolio/Skills'
 import Achievements from '@/components/portfolio/Achievements'
+import Leadership from '@/components/portfolio/Leadership'
 import Contact from '@/components/portfolio/Contact'
 import Footer from '@/components/portfolio/Footer'
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-primary">
-      {/* Skip to main content link for keyboard accessibility */}
+    <div className="min-h-screen bg-[#0C0C0C] text-[#D7E2EA] selection:bg-primary/20 selection:text-primary" style={{ overflowX: 'clip' }}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only fixed top-4 left-4 z-[100] px-4 py-2 bg-primary text-primary-foreground font-semibold rounded-md shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -20,16 +19,15 @@ export default function Portfolio() {
         Skip to main content
       </a>
 
-      <Navbar />
-
       <main id="main-content" className="focus-visible:outline-none">
-        <Hero />
-        <About />
+        <HeroSection />
+        <MarqueeSection />
+        <AboutSection />
+        <ServicesSection />
+        <ProjectsSection />
         <Experience />
-        <Leadership />
-        <Projects />
-        <Skills />
         <Achievements />
+        <Leadership />
         <Contact />
       </main>
 

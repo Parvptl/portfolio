@@ -1,28 +1,27 @@
 import { achievements } from '@/lib/data'
-import AnimateInView from './AnimateInView'
+import FadeIn from './FadeIn'
 
 export default function Achievements() {
   return (
-    <section className="py-16 border-t border-border/50">
-      <div className="max-w-4xl mx-auto px-6 space-y-8">
-        <h2 className="title-lg">Achievements</h2>
+    <section className="bg-[#0C0C0C] px-5 py-20 sm:px-8 md:px-10">
+      <div className="mx-auto max-w-4xl space-y-12">
+        <FadeIn>
+          <h2
+            className="hero-heading font-black uppercase tracking-tight"
+            style={{ fontSize: 'clamp(2rem, 6vw, 4rem)' }}
+          >
+            Achievements
+          </h2>
+        </FadeIn>
 
-        <div className="space-y-8">
-          {achievements.map((achievement, idx) => (
-            <AnimateInView
-              key={idx}
-              delay={idx * 100}
-              activeClassName="opacity-100 translate-y-0"
-              inactiveClassName="opacity-0 translate-y-4"
-              className="transition-all duration-500"
-            >
-              <div>
-                <h3 className="font-bold text-lg mb-2">{achievement.title}</h3>
-                <p className="body-text text-muted-foreground">
-                  {achievement.description}
-                </p>
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {achievements.map((item, idx) => (
+            <FadeIn key={item.title} delay={idx * 0.08}>
+              <div className="h-full rounded-2xl border border-white/10 p-6">
+                <h3 className="mb-2 font-semibold text-[#D7E2EA]">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-[#D7E2EA]/70">{item.description}</p>
               </div>
-            </AnimateInView>
+            </FadeIn>
           ))}
         </div>
       </div>

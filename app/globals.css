@@ -154,16 +154,100 @@
 }
 
 @layer base {
+  /* Global reset. Must stay inside @layer base — unlayered rules outrank
+     @layer utilities in Tailwind v4, which would kill every padding and
+     margin utility on the page. */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    background: #0c0c0c;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans), 'Kanit', sans-serif;
   }
-  
+
   /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* ---- Decorative 3D objects (About section) ----
+   Real CSS 3D geometry: a preserve-3d group rotates in space, and each label
+   inside counter-rotates so spheres keep facing the camera. */
+
+@keyframes decor-spin {
+  from {
+    transform: rotateX(-16deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-16deg) rotateY(360deg);
+  }
+}
+
+/* Exact inverse of decor-spin, for billboarded children. */
+@keyframes decor-billboard {
+  from {
+    transform: rotateY(0deg) rotateX(16deg);
+  }
+  to {
+    transform: rotateY(-360deg) rotateX(16deg);
+  }
+}
+
+@keyframes decor-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+.decor-stage {
+  perspective: 700px;
+  transform-style: preserve-3d;
+}
+
+.decor-spin {
+  transform-style: preserve-3d;
+  animation: decor-spin 18s linear infinite;
+}
+
+.decor-billboard {
+  animation: decor-billboard 18s linear infinite;
+}
+
+.decor-float {
+  animation: decor-float 7s ease-in-out infinite;
+}
+
+.decor-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor-spin,
+  .decor-billboard,
+  .decor-float {
+    animation: none;
+  }
+  .decor-spin {
+    transform: rotateX(-16deg) rotateY(-28deg);
+  }
+  .decor-billboard {
+    transform: rotateY(28deg) rotateX(16deg);
   }
 }
 
@@ -171,6 +255,13 @@
   /* Typography system */
   .text-gradient {
     @apply bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent;
+  }
+
+  .hero-heading {
+    background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
   
   /* Page title - distinctive, memorable */

@@ -1,10 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Kanit } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({
+const kanit = Kanit({
   subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
   display: 'swap',
   variable: '--font-sans',
 })
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Parv Patel' }],
   creator: 'Parv Patel',
-  metadataBase: new URL('https://parvpatel.dev'), // Fallback URL for absolute resolution
+  metadataBase: new URL('https://parvpatel.me'), // Fallback URL for absolute resolution
   alternates: {
     canonical: '/',
   },
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     title: 'Parv Patel — ML & Backend Engineer',
     description:
       'ML engineer building production machine learning systems. DualForensics, real-time vitals pipelines, leakage-safe forecasting models.',
-    url: 'https://parvpatel.dev',
+    url: 'https://parvpatel.me',
     siteName: 'Parv Patel Portfolio',
     type: 'website',
     locale: 'en_US',
@@ -92,7 +93,7 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Parv Patel',
-    url: 'https://parvpatel.dev',
+    url: 'https://parvpatel.me',
     sameAs: ['https://github.com/Parvptl', 'https://www.linkedin.com/in/parvptl/'],
     jobTitle: 'Machine Learning & Backend Engineer',
     alumniOf: {
@@ -112,14 +113,14 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" className={`dark scroll-smooth ${inter.variable}`}>
+    <html lang="en" className={`dark scroll-smooth ${kanit.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.className} antialiased bg-background text-foreground`}>
+      <body className={`${kanit.className} antialiased bg-[#0C0C0C] text-[#D7E2EA]`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
