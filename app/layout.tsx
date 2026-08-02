@@ -120,7 +120,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${kanit.className} antialiased bg-[#0C0C0C] text-[#D7E2EA]`}>
+      {/* suppressHydrationWarning: browser extensions (Grammarly et al.) inject
+          attributes onto <body> before hydration. Applies to this element's own
+          attributes only — mismatches in children are still reported. */}
+      <body
+        suppressHydrationWarning
+        className={`${kanit.className} antialiased bg-[#0C0C0C] text-[#D7E2EA]`}
+      >
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

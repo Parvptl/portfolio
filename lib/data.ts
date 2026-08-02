@@ -118,7 +118,7 @@ export const experience: Experience[] = [
 export const leadership: Leadership[] = [
   {
     title: 'Convener — The Integral Cup',
-    period: 'Nov 2025 – Present',
+    period: 'Nov 2025 – May 2026',
     description:
       'Led cross-functional teams to execute a national-level academic competition across 26+ centres (IITs, BITS, IIITs, IISc, ISI), managing logistics, vendors, and operations at scale.',
   },

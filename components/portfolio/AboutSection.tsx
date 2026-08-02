@@ -4,7 +4,7 @@ import ContactButton from './ContactButton'
 import { NeuralNet, Microchip, Database, Container } from './DecorObjects'
 
 const bio =
-  "With hands-on experience across ML and backend engineering, i focus on production-grade systems, data pipelines, and infrastructure that hold up under real load. i truly enjoy working with teams that care about rigor as much as results. let's build something incredible together!"
+  "With hands-on experience across ML and backend engineering, I focus on production-grade systems, data pipelines, and infrastructure that hold up under real load. I truly enjoy working with teams that care about rigor as much as results. Let's build something incredible together!"
 
 const decor = [
   {
