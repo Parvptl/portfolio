@@ -73,7 +73,7 @@ function ProjectCard({
               </h3>
             </div>
           </div>
-          <LiveProjectButton href={project.url} />
+          {project.url ? <LiveProjectButton href={project.url} /> : null}
         </div>
 
         <div className="flex min-h-0 flex-1 gap-3">

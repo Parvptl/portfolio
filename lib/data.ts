@@ -4,7 +4,8 @@ export interface Project {
   description: string
   tags: string[]
   metrics: string
-  url: string
+  /** Omitted for projects with no public repo — the card renders without a link. */
+  url?: string
 }
 
 export interface Experience {
@@ -39,7 +40,7 @@ export const projects: Project[] = [
       'A video processing pipeline that turned ~7,000 raw videos into ~112,000 cropped faces, with a JSON manifest so interrupted runs resume instead of reprocessing from scratch, served as a Dockerized FastAPI model.',
     tags: ['Python', 'PyTorch', 'OpenCV', 'FastAPI', 'Docker'],
     metrics: 'AUC 0.9787',
-    url: 'https://github.com/Parvptl/DualForensics',
+    url: 'https://github.com/Parvptl/deep-fake-detection',
   },
   {
     title: 'Hesor',
@@ -48,7 +49,7 @@ export const projects: Project[] = [
       'Real-time PPG monitoring for clinicians — an Expo app streaming a 500 Hz waveform off an HC-05 sensor over Bluetooth SPP, paired with a FastAPI service that classifies blood pressure from each 5-second block.',
     tags: ['React Native', 'TypeScript', 'FastAPI', 'SciPy'],
     metrics: '60 FPS stable',
-    url: 'https://github.com/Parvptl/hesor',
+    // No public repo — IIT Palakkad internship work.
   },
   {
     title: 'Financial Sentiment Forecasting',
@@ -57,7 +58,7 @@ export const projects: Project[] = [
       'An end-to-end pipeline over 25K+ entity-level news instances, fine-tuning DeBERTa-v3 for aspect-based sentiment and feeding leakage-safe temporal features into 6+ downstream return forecasting models.',
     tags: ['Python', 'PyTorch', 'Transformers', 'XGBoost', 'LightGBM'],
     metrics: '92%+ accuracy',
-    url: 'https://github.com/Parvptl/Financial-Sentiment-Forecasting',
+    url: 'https://github.com/Parvptl/Financial_Sentiment_Forecasting',
   },
   {
     title: 'Max-Flow Hub',
@@ -66,7 +67,7 @@ export const projects: Project[] = [
       'Three max-flow algorithms implemented from scratch with D3.js animation demonstrating Ford-Fulkerson, Edmonds-Karp, and Push-Relabel.',
     tags: ['JavaScript', 'D3.js', 'Tailwind'],
     metrics: 'Live visualizer',
-    url: 'https://github.com/Parvptl/Max-Flow-Hub',
+    url: 'https://github.com/Parvptl/maxflow_visualizer',
   },
   {
     title: 'NEXUS',
@@ -75,7 +76,7 @@ export const projects: Project[] = [
       'ML analytics pipeline processing 100K+ transactions with statistical inference, market basket analysis, and customer segmentation.',
     tags: ['Python', 'Streamlit', 'Scikit-Learn'],
     metrics: '80% time savings',
-    url: 'https://github.com/Parvptl/NEXUS',
+    url: 'https://github.com/Parvptl/E_Commerce_Analytics',
   },
   {
     title: 'FinTrack',
@@ -84,7 +85,7 @@ export const projects: Project[] = [
       'Full-stack portfolio management system with normalized PostgreSQL schema and role-based access control.',
     tags: ['Flask', 'PostgreSQL', 'JavaScript'],
     metrics: 'ACID compliant',
-    url: 'https://github.com/Parvptl/FinTrack',
+    url: 'https://github.com/Parvptl/Fintrack_Db',
   },
 ]
 
