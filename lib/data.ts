@@ -4,8 +4,10 @@ export interface Project {
   description: string
   tags: string[]
   metrics: string
-  /** Omitted for projects with no public repo — the card renders without a link. */
+  /** Source repo. Omitted for projects with no public repo. */
   url?: string
+  /** Deployed demo, when there is one. */
+  liveUrl?: string
 }
 
 export interface Experience {
@@ -41,6 +43,7 @@ export const projects: Project[] = [
     tags: ['Python', 'PyTorch', 'OpenCV', 'FastAPI', 'Docker'],
     metrics: 'AUC 0.9787',
     url: 'https://github.com/Parvptl/deep-fake-detection',
+    liveUrl: 'https://deepfake.parvpatel.me',
   },
   {
     title: 'Hesor',
@@ -57,7 +60,7 @@ export const projects: Project[] = [
     description:
       'An end-to-end pipeline over 25K+ entity-level news instances, fine-tuning DeBERTa-v3 for aspect-based sentiment and feeding leakage-safe temporal features into 6+ downstream return forecasting models.',
     tags: ['Python', 'PyTorch', 'Transformers', 'XGBoost', 'LightGBM'],
-    metrics: '92%+ accuracy',
+    metrics: '92.43% macro-F1',
     url: 'https://github.com/Parvptl/Financial_Sentiment_Forecasting',
   },
   {
@@ -68,6 +71,7 @@ export const projects: Project[] = [
     tags: ['JavaScript', 'D3.js', 'Tailwind'],
     metrics: 'Live visualizer',
     url: 'https://github.com/Parvptl/maxflow_visualizer',
+    liveUrl: 'https://flow.parvpatel.me',
   },
   {
     title: 'NEXUS',
@@ -90,6 +94,24 @@ export const projects: Project[] = [
 ]
 
 export const experience: Experience[] = [
+  {
+    company: 'Vehant Technologies',
+    role: 'Incoming Intern, Software Department',
+    period: 'Jan 2027 – Jun 2027',
+    location: 'Kochi, Kerala',
+    highlights: [
+      "Five-month internship that also counts as my Bachelor's Project at IIT Palakkad.",
+    ],
+  },
+  {
+    company: 'Mercor',
+    role: 'Expert Project Manager (Contract)',
+    period: 'Oct 2026 – Present',
+    location: 'Remote',
+    highlights: [
+      'Contract role on an audit workstream, coordinating with the project team across time zones.',
+    ],
+  },
   {
     company: 'Accenture',
     role: 'Advanced Engineering Hub Intern',
@@ -121,20 +143,20 @@ export const leadership: Leadership[] = [
     title: 'Convener — The Integral Cup',
     period: 'Nov 2025 – May 2026',
     description:
-      'Led cross-functional teams to execute a national-level academic competition across 26+ centres (IITs, BITS, IIITs, IISc, ISI), managing logistics, vendors, and operations at scale.',
+      'Led cross-functional teams to execute a national-level academic competition with 2,000+ participants across 26+ centres (IITs, BITS, IIITs, IISc, ISI), managing a team of around 10, a budget of around ₹5 lakh, logistics, and vendors.',
   },
   {
     title: 'Fest Coordinator — Petrichor, IIT Palakkad',
-    period: '2025 – Jan 2026',
+    period: 'Apr 2025 – Apr 2026',
     description:
-      "Led end-to-end planning and logistics for IIT Palakkad's flagship inter-college cultural festival; coordinated 30+ events and cross-functional teams.",
+      "Led end-to-end execution of IIT Palakkad's techno-cultural fest, working with the heads of 12 departments. Campus footfall grew from 1,000 to 3,000+ students, the highest since the fest began in 2019, with 7–8 million social media views.",
   },
 ]
 
 export const skills: SkillGroup[] = [
   {
     category: 'Languages',
-    items: ['Python', 'Java', 'SQL', 'TypeScript'],
+    items: ['Python', 'Java', 'SQL', 'C++', 'JavaScript', 'TypeScript'],
   },
   {
     category: 'ML & Deep Learning',
