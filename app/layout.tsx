@@ -11,17 +11,15 @@ const kanit = Kanit({
 })
 
 export const metadata: Metadata = {
-  title: 'Parv Patel — ML & Backend Engineer',
+  title: 'Parv Patel, Machine Learning Engineer',
   description:
-    'ML engineer building production machine learning systems. DualForensics, real-time vitals pipelines, leakage-safe forecasting models. B.Tech Data Science, IIT Palakkad.',
+    'Final-year Data Science and Engineering student at IIT Palakkad, working on computer vision, deepfake detection, clinical prediction and financial NLP. Looking for a full-time ML role from mid-2027.',
   keywords: [
     'machine learning',
-    'backend engineer',
     'FastAPI',
     'PyTorch',
-    'production ML',
-    'ML systems',
-    'MLOps',
+    'computer vision',
+    'deep learning',
     'IIT Palakkad',
   ],
   authors: [{ name: 'Parv Patel' }],
@@ -31,27 +29,27 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Parv Patel — ML & Backend Engineer',
+    title: 'Parv Patel, Machine Learning Engineer',
     description:
-      'ML engineer building production machine learning systems. DualForensics, real-time vitals pipelines, leakage-safe forecasting models.',
+      'Final-year Data Science and Engineering student at IIT Palakkad, working on computer vision, deepfake detection, clinical prediction and financial NLP. Looking for a full-time ML role from mid-2027.',
     url: 'https://parvpatel.me',
     siteName: 'Parv Patel Portfolio',
     type: 'website',
     locale: 'en_US',
     images: [
       {
-        url: '/placeholder.jpg',
+        url: '/og.png',
         width: 1200,
         height: 630,
-        alt: 'Parv Patel — ML & Backend Engineer Portfolio',
+        alt: 'Parv Patel, Machine Learning Engineer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Parv Patel — ML & Backend Engineer',
-    description: 'Building production machine learning systems and backend services.',
-    images: ['/placeholder.jpg'],
+    title: 'Parv Patel, Machine Learning Engineer',
+    description: 'Final-year Data Science and Engineering student at IIT Palakkad, working on computer vision, deepfake detection, clinical prediction and financial NLP. Looking for a full-time ML role from mid-2027.',
+    images: ['/og.png'],
   },
   icons: {
     icon: [
@@ -95,15 +93,15 @@ export default function RootLayout({
     name: 'Parv Patel',
     url: 'https://parvpatel.me',
     sameAs: ['https://github.com/Parvptl', 'https://www.linkedin.com/in/parvptl/'],
-    jobTitle: 'Machine Learning & Backend Engineer',
-    alumniOf: {
+    jobTitle: 'Machine Learning Engineer',
+    affiliation: {
       '@type': 'CollegeOrUniversity',
       name: 'IIT Palakkad',
     },
     knowsAbout: [
       'Machine Learning',
-      'MLOps',
-      'Backend Engineering',
+      'Computer Vision',
+      'Deep Learning',
       'FastAPI',
       'PyTorch',
       'Docker',

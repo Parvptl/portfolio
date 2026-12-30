@@ -17,10 +17,11 @@ import {
   ScanEye,
   TrendingUp,
   Smartphone,
-  Repeat,
   GitBranch,
-  Cloud,
-  Workflow,
+  Camera,
+  ScanSearch,
+  ChartNoAxesColumn,
+  Table,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -44,11 +45,11 @@ const row2: { label: string; icon: LucideIcon }[] = [
   { label: 'XGBoost', icon: TrendingUp },
   { label: 'React Native', icon: Smartphone },
   { label: 'PostgreSQL', icon: Database },
-  { label: 'Transactions', icon: Repeat },
   { label: 'Git', icon: GitBranch },
-  { label: 'AWS', icon: Cloud },
-  { label: 'CI/CD', icon: Workflow },
-  { label: 'Docker Compose', icon: Box },
+  { label: 'OpenCV', icon: Camera },
+  { label: 'YOLO', icon: ScanSearch },
+  { label: 'LightGBM', icon: ChartNoAxesColumn },
+  { label: 'Pandas', icon: Table },
 ]
 
 // Cycled so the strip reads as a colourful band rather than a row of flat boxes.
@@ -64,7 +65,7 @@ const gradients = [
 function Tile({ label, icon: Icon, index }: { label: string; icon: LucideIcon; index: number }) {
   return (
     <div
-      className="flex h-[270px] w-[420px] shrink-0 flex-col items-center justify-center gap-4 rounded-2xl border border-white/10"
+      className="flex h-[16.875rem] w-[26.25rem] shrink-0 flex-col items-center justify-center gap-4 rounded-2xl border border-white/10"
       style={{ background: gradients[index % gradients.length] }}
     >
       <Icon className="h-10 w-10 text-white" strokeWidth={1.5} aria-hidden="true" />

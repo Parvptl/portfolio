@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#0C0C0C] px-5 py-12 sm:px-8 md:px-10" aria-label="Footer Navigation">
-      <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-6 text-sm text-[#D7E2EA]/60 sm:flex-row">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 text-sm text-[#D7E2EA]/60 md:text-base sm:flex-row">
         <span>© 2026 Parv Patel. All rights reserved.</span>
         <div className="flex gap-8">
           {[

@@ -28,7 +28,7 @@ export default function HeroSection() {
         inactiveTransition="transform 0.6s ease-in-out"
         // pointer-events-none: the portrait is decorative and the magnetic effect
         // tracks mousemove on window, so it never needs to capture clicks itself.
-        className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-[280px] -translate-x-1/2 -translate-y-1/2 sm:top-auto sm:bottom-0 sm:w-[360px] sm:translate-y-0 md:w-[440px] lg:w-[520px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-10 w-[280px] -translate-x-1/2 -translate-y-1/2 sm:top-auto sm:bottom-0 sm:w-[360px] sm:translate-y-0 md:w-[440px] lg:w-[min(32.5rem,72vh)]"
       >
         <FadeIn delay={0.6} y={30}>
           <HeroPortrait />
@@ -40,13 +40,13 @@ export default function HeroSection() {
         <FadeIn
           delay={0.35}
           y={20}
-          className="max-w-[160px] sm:max-w-[220px] md:max-w-[260px] lg:max-w-[340px]"
+          className="max-w-[160px] sm:max-w-[220px] md:max-w-[260px] lg:max-w-[19rem]"
         >
           <p
             className="font-light uppercase leading-snug tracking-wide text-[#D7E2EA]"
             style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
           >
-            an ml &amp; backend engineer driven by building systems that hold up under real load
+            a machine learning engineer who takes models from data to product
           </p>
         </FadeIn>
 

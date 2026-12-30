@@ -176,8 +176,10 @@
     font-family: var(--font-sans), 'Kanit', sans-serif;
   }
 
-  /* Smooth scrolling */
   html {
+    /* Tailwind sizes are in rem, so this grows the 1280px layout in proportion
+       on wider screens, held back on short ones so project cards still fit. */
+    font-size: clamp(100%, min(1.25vw, 2.5vh), 200%);
     scroll-behavior: smooth;
   }
 }

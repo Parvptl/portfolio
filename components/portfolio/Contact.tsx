@@ -27,7 +27,7 @@ export default function Contact() {
         </FadeIn>
         <FadeIn delay={0.1}>
           <p className="text-lg text-[#D7E2EA]/70">
-            I&apos;m looking for challenging problems where rigorous engineering and ML come together.
+            Hiring for an ML role from mid-2027, or have a hard problem to solve? I&apos;d like to hear about it.
           </p>
         </FadeIn>
 

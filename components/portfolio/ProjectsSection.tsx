@@ -2,29 +2,16 @@
 
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { Sparkles } from 'lucide-react'
-import { projects, type Project } from '@/lib/data'
+import { moreProjects, projects, type Project } from '@/lib/data'
 import LiveProjectButton from './LiveProjectButton'
 import FadeIn from './FadeIn'
 
-function Placeholder({
-  label,
-  className,
-  style,
-}: {
-  label: string
-  className: string
-  style?: React.CSSProperties
-}) {
+function Panel({ children, className }: { children: React.ReactNode; className: string }) {
   return (
     <div
-      style={style}
-      className={`flex flex-col items-center justify-center gap-2 rounded-[40px] border border-white/10 bg-gradient-to-br from-[#1A0F22] via-[#2A0E33] to-[#3A1600] sm:rounded-[50px] md:rounded-[60px] ${className}`}
+      className={`flex flex-col justify-center rounded-[24px] border border-white/10 bg-gradient-to-br from-[#1A0F22] via-[#2A0E33] to-[#3A1600] p-4 sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:px-10 md:py-5 ${className}`}
     >
-      <Sparkles className="h-6 w-6 text-[#D7E2EA]/70" aria-hidden="true" />
-      <span className="px-4 text-center text-xs font-medium uppercase tracking-widest text-[#D7E2EA]/70">
-        {label}
-      </span>
+      {children}
     </div>
   )
 }
@@ -39,6 +26,7 @@ function ProjectCard({
   total: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
+  const top = `24px + ${index} * min(28px, 2.2vh)`
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const targetScale = 1 - (total - 1 - index) * 0.03
   const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale])
@@ -46,8 +34,9 @@ function ProjectCard({
   return (
     <div
       ref={ref}
-      className="sticky h-[85vh]"
-      style={{ top: `${96 + index * 28}px` }}
+      className="sticky"
+      // Later cards stick lower, so each is sized to end just above the fold.
+      style={{ top: `calc(${top})`, height: `min(85vh, 100vh - (${top}) - 16px)`, minHeight: 480 }}
     >
       <motion.div
         style={{ scale }}
@@ -56,8 +45,8 @@ function ProjectCard({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-baseline gap-4">
             <span
-              className="font-black text-[#D7E2EA]"
-              style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
+              className="font-black leading-none text-[#D7E2EA]"
+              style={{ fontSize: 'clamp(3rem, 10vw, 8.75rem)' }}
             >
               {String(index + 1).padStart(2, '0')}
             </span>
@@ -79,23 +68,30 @@ function ProjectCard({
           </div>
         </div>
 
-        <div className="flex min-h-0 flex-1 gap-3">
-          <div className="flex w-[40%] flex-col gap-3">
-            <Placeholder
-              label={project.tags[0] ?? project.title}
-              className="w-full"
-              style={{ height: 'clamp(130px, 16vw, 230px)' }}
-            />
-            <Placeholder
-              label={project.metrics}
-              className="w-full flex-1"
-              style={{ height: 'clamp(160px, 22vw, 340px)' }}
-            />
+        <div className="flex min-h-0 flex-1 flex-col-reverse gap-3 sm:flex-row">
+          <div className="flex gap-3 sm:w-[40%] sm:flex-col">
+            <Panel className="flex-1 text-center">
+              <p
+                className="text-balance font-medium leading-tight text-[#D7E2EA]"
+                style={{ fontSize: 'clamp(0.95rem, 2.2vw, 1.9rem)' }}
+              >
+                {project.metrics}
+              </p>
+            </Panel>
+            <Panel className="flex-1 text-center">
+              <p className="text-balance text-xs leading-relaxed text-[#D7E2EA]/70 sm:text-sm md:text-lg">
+                {project.tags.join(', ')}
+              </p>
+            </Panel>
           </div>
-          <Placeholder
-            label={project.tags.slice(1).join(' · ') || project.title}
-            className="h-full w-[60%]"
-          />
+          <Panel className="flex-1 sm:w-[60%] sm:flex-none">
+            <p
+              className="leading-relaxed text-[#D7E2EA]"
+              style={{ fontSize: 'clamp(0.875rem, 1.7vw, 1.4rem)' }}
+            >
+              {project.description}
+            </p>
+          </Panel>
         </div>
       </motion.div>
     </div>
@@ -111,9 +107,9 @@ export default function ProjectsSection() {
       <FadeIn delay={0} y={40}>
         <h2
           className="hero-heading mb-16 text-center font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28"
-          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+          style={{ fontSize: 'clamp(3rem, 12vw, 10rem)' }}
         >
-          Project
+          Projects
         </h2>
       </FadeIn>
 
@@ -121,6 +117,38 @@ export default function ProjectsSection() {
         {projects.map((project, i) => (
           <ProjectCard key={project.title} project={project} index={i} total={projects.length} />
         ))}
+      </div>
+
+      <div className="mx-auto mt-24 max-w-5xl">
+        <FadeIn>
+          <h3
+            className="mb-10 font-medium uppercase text-[#D7E2EA]"
+            style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}
+          >
+            More projects
+          </h3>
+        </FadeIn>
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {moreProjects.map((project, idx) => (
+            <FadeIn key={project.title} delay={idx * 0.08}>
+              <div className="h-full rounded-2xl border border-white/10 p-6">
+                <h4 className="mb-2 font-semibold md:text-xl text-[#D7E2EA]">{project.title}</h4>
+                <p className="mb-3 text-sm leading-relaxed text-[#D7E2EA]/70 md:text-base">
+                  {project.description}
+                </p>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} on GitHub`}
+                  className="text-sm font-medium text-[#D7E2EA] underline md:text-base underline-offset-4 transition-opacity duration-200 hover:opacity-70"
+                >
+                  GitHub
+                </a>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
       </div>
     </section>
   )

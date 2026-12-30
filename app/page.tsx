@@ -4,6 +4,7 @@ import AboutSection from '@/components/portfolio/AboutSection'
 import ServicesSection from '@/components/portfolio/ServicesSection'
 import ProjectsSection from '@/components/portfolio/ProjectsSection'
 import Experience from '@/components/portfolio/Experience'
+import Education from '@/components/portfolio/Education'
 import Achievements from '@/components/portfolio/Achievements'
 import Leadership from '@/components/portfolio/Leadership'
 import Contact from '@/components/portfolio/Contact'
@@ -26,6 +27,7 @@ export default function Portfolio() {
         <ServicesSection />
         <ProjectsSection />
         <Experience />
+        <Education />
         <Achievements />
         <Leadership />
         <Contact />
