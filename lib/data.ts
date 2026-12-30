@@ -36,6 +36,15 @@ export interface Achievement {
 
 export const projects: Project[] = [
   {
+    title: 'FireWatch-AI',
+    subtitle: 'Fire & Smoke Detection',
+    description:
+      'A YOLO26n detector and video-alert pipeline built in a team of three. Staged retraining cut false positives on 6,275 held-out traffic-CCTV images from 17.9% to 0.27%; an alert is raised only after three detections within four seconds.',
+    tags: ['Python', 'PyTorch', 'YOLO26', 'OpenCV'],
+    metrics: '17.9% → 0.27% false positives',
+    url: 'https://github.com/Parvptl/FireWatch_AI',
+  },
+  {
     title: 'DualForensics',
     subtitle: 'Deepfake Detection System',
     description:
@@ -46,12 +55,12 @@ export const projects: Project[] = [
     liveUrl: 'https://deepfake.parvpatel.me',
   },
   {
-    title: 'Hesor',
+    title: 'PranaSense',
     subtitle: 'PPG Vital-Sign Monitoring',
     description:
-      'Real-time PPG monitoring for clinicians — an Expo app streaming a 500 Hz waveform off an HC-05 sensor over Bluetooth SPP, paired with a FastAPI service that classifies blood pressure from each 5-second block.',
-    tags: ['React Native', 'TypeScript', 'FastAPI', 'SciPy'],
-    metrics: '60 FPS stable',
+      'A mobile app for a PPG-based monitoring system, capturing sensor data over Bluetooth at 500 Hz and showing pulse rate, SpO₂, heart-rate variability, and signal quality in real time, with on-device blood-pressure classification.',
+    tags: ['React Native', 'TypeScript', 'Bluetooth', 'On-device ML'],
+    metrics: '500 Hz live PPG',
     // No public repo — IIT Palakkad internship work.
   },
   {
@@ -106,10 +115,11 @@ export const experience: Experience[] = [
   {
     company: 'Mercor',
     role: 'Expert Project Manager (Contract)',
-    period: 'Oct 2026 – Present',
+    period: 'Oct 2026 – Dec 2026',
     location: 'Remote',
     highlights: [
-      'Contract role on an audit workstream, coordinating with the project team across time zones.',
+      'Conducted fraud audits on AI-evaluation programme cases and maintained daily audit and fraud-flag counts across a changing queue.',
+      'Reconciled audit records with programme reports and coordinated with reviewers and leads across time zones.',
     ],
   },
   {
@@ -124,16 +134,13 @@ export const experience: Experience[] = [
   },
   {
     company: 'IIT Palakkad',
-    role: 'Project Intern — Hesor, PPG Vital-Sign Monitoring',
+    role: 'Project Intern, Product & Application Development — PranaSense',
     period: 'Apr 2026 – Present',
     location: 'Palakkad, Kerala',
     highlights: [
-      'Lifted the blood-pressure classification path out of a PyQt5 research app into a standalone FastAPI service, loading the model once at startup and validating each request with Pydantic so malformed or mismatched IR/RED blocks are rejected before they reach inference.',
-      'Rebuilt the inference stage to resample every 5-second block from 500 Hz to 125 Hz, run Chebyshev filtering and peak-onset feature extraction, and return a three-class result (Hypotension / Normotension / Hypertension) with a finger-detection gate that skips blocks instead of guessing.',
-      'Wrote a parity harness that replays identical inputs through both the new service and the original research implementation, so the migration could be proven numerically equivalent rather than assumed correct.',
-      'Built the Expo/React Native client that streams PPG at 500 Hz from an HC-05 sensor over Bluetooth Classic SPP through a custom Kotlin RFCOMM native module, buffering samples in refs and flushing to React state at 10 Hz to hold 60 FPS on the live waveform charts.',
-      'Implemented the TypeScript signal-processing layer end to end — DC removal, bandpass filtering, AMDF peak detection, and the derived metrics (pulse rate, SpO₂, perfusion index, signal quality, rhythm classification, and HRV: MeanPP, SDPP, RMSSD, pPP50).',
-      'Extended the dashboard with longitudinal trend charts and environmental context (weather and AQI) so readings can be interpreted against the conditions they were taken in.',
+      'Delivered a mobile application for a PPG-based monitoring system, capturing sensor data over Bluetooth at 500 Hz and displaying pulse rate, SpO₂, heart-rate variability, and signal quality in real time.',
+      'Integrated an existing blood-pressure classification model for on-device, offline inference.',
+      'Prototyped VitalScan, a camera-based application that estimates pulse rate from 30-second fingertip videos.',
     ],
   },
 ]
@@ -149,7 +156,7 @@ export const leadership: Leadership[] = [
     title: 'Fest Coordinator — Petrichor, IIT Palakkad',
     period: 'Apr 2025 – Apr 2026',
     description:
-      "Led end-to-end execution of IIT Palakkad's techno-cultural fest, working with the heads of 12 departments. Campus footfall grew from 1,000 to 3,000+ students, the highest since the fest began in 2019, with 7–8 million social media views.",
+      "Led end-to-end execution of IIT Palakkad's techno-cultural fest, coordinating 12 department heads across 15+ teams. Footfall grew from 1,000 to 3,000+ and workshop participation from 500 to 1,000+, both the highest since the fest began in 2019, with 7M+ social media views.",
   },
 ]
 
@@ -172,12 +179,16 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
+    category: 'Computer Vision',
+    items: ['OpenCV', 'YOLO', 'Object Detection', 'Image & Video Processing', 'Grad-CAM'],
+  },
+  {
     category: 'Libraries & Tools',
     items: ['PyTorch', 'Scikit-Learn', 'Pandas', 'NumPy', 'Jupyter', 'Git & GitHub'],
   },
   {
     category: 'Backend & Systems',
-    items: ['FastAPI', 'Docker', 'OpenCV', 'REST API Design', 'Pydantic'],
+    items: ['FastAPI', 'Docker', 'REST API Design', 'Pydantic'],
   },
   {
     category: 'Mobile',
@@ -199,6 +210,11 @@ export const achievements: Achievement[] = [
     title: 'Amazon ML Summer School 2026',
     description:
       'Selected among 3,000 of 134,421 applicants (top 2.2%) through a multi-stage process covering resume screening, statement of purpose, and an online assessment.',
+  },
+  {
+    title: 'Inter IIT Tech Meet 15.0 — Silver Medal',
+    description:
+      'LPL Financial challenge, IIT Guwahati. Built Kairos, a fintech tool weighing transition costs, US taxes, and retirement projections to recommend switch, stay, or review.',
   },
   {
     title: 'Inter IIT Tech Meet 14.0 — 4th Nationally',

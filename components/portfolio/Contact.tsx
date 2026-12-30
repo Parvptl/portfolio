@@ -47,6 +47,14 @@ export default function Contact() {
             >
               LinkedIn
             </a>
+            <a
+              href="/Parv_Patel.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border-2 border-[#D7E2EA] px-8 py-3 text-sm font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors duration-300 hover:bg-[#D7E2EA]/10 sm:px-10 sm:py-3.5 sm:text-base"
+            >
+              Resume
+            </a>
           </div>
         </FadeIn>
       </div>
